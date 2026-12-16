@@ -242,7 +242,8 @@ const MemberSchema = new Schema<IMember>(
   }
 );
 
-MemberSchema.index({ memberId: 1 }, { unique: true });
+// Additional indexes
+// memberId unique index is already defined in the field above.
 MemberSchema.index({ center: 1, group: 1 });
 MemberSchema.index({ fullName: 1, mobile: 1 });
 
