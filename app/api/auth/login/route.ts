@@ -1,3 +1,4 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import { SignJWT } from "jose";
 
@@ -41,9 +42,15 @@ export async function POST(request: NextRequest) {
       { status: 200 }
     );
 
+    // HTTPS production par Secure cookie enable rahegi.
+    // HTTP testing ke liye APP_HTTPS=false rakhein.
+    const isSecure =
+      process.env.NODE_ENV === "production" &&
+      process.env.APP_HTTPS === "true";
+
     response.cookies.set("auth_token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
+      secure: isSecure,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24,
