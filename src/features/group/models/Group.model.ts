@@ -73,11 +73,7 @@ GroupSchema.index(
   { unique: true }
 );
 
-// Unique Group ID
-GroupSchema.index(
-  { groupId: 1 },
-  { unique: true }
-);
+// groupId unique index is already defined in the field above.
 
 const Group: Model<IGroup> =
   mongoose.models.Group ||
